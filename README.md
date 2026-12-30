@@ -32,7 +32,10 @@
 
 ```bash
 npm run build
+# macOS / Linux
 NODE_ENV=production npm start
+# Windows PowerShell
+$env:NODE_ENV="production"; npm start
 ```
 
 ## Scripts
