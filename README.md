@@ -1,11 +1,50 @@
-<div align="center">
+# إشارة (Eshara)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+منصة تفاعلية لتعلّم لغة الإشارة المصرية للطفل والأسرة، مع تقييم حركي على 4 معاملات منفصلة (شكل اليد، اتجاه الكف، الموقع، والمسار)، وتغذية راجعة صوتية ونصية بالعامية المصرية، وتمارين تواصل مشتركة، وتقرير أسبوعي.
 
-  <h1>Built with AI Studio</h2>
+## Requirements
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- **Node.js** `>= 22.18.0` (required for built-in `node:sqlite` and running `server.ts` directly)
+- **npm** (or **bun**)
+- A webcam for live hand/pose landmark detection via MediaPipe
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Getting Started
 
-</div>
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Create your local environment file (optional):
+   ```bash
+   cp .env.example .env
+   ```
+   - `PORT`: Server port (defaults to `3000`)
+   - `ADMIN_PASSCODE`: Optional passcode for admin sign-in. If left blank, the first admin account can be claimed from the admin login screen.
+
+3. Run in development mode:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:3000` in your browser.
+
+## Production Build & Run
+
+```bash
+npm run build
+NODE_ENV=production npm start
+```
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Express + Vite development server |
+| `npm run build` | Build the React frontend into `dist/` |
+| `npm start` | Start the production server (`node server.ts`) |
+| `npm run lint` | Run TypeScript type-checking (`tsc --noEmit`) |
+| `npm run clean` | Remove build output (`dist/`) |
+
+## Database
+
+On startup, `server/db.ts` automatically creates and seeds `data/eshara.sqlite` with the sign catalog and Arabic feedback templates. Local SQLite database files are excluded from Git via `.gitignore`.
